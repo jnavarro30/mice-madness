@@ -98,7 +98,7 @@ const initializeGrid = () => {
   grid.value = newGrid
 }
 
-function initializeCats() {
+const initializeCats = () => {
   // Place cats at the four corners inside the walls
   const innerMax = GRID_SIZE - 2
   const corners = [
@@ -120,7 +120,7 @@ function initializeCats() {
   cats.value = newCats
 }
 
-function handleKeyDown(e) {
+const handleKeyDown = (e) => {
   if (gameOver.value || won.value) return
 
   const key = e.key.toLowerCase()
@@ -140,7 +140,7 @@ function handleKeyDown(e) {
   }
 }
 
-function moveMouseBy(playerPos, dx, dy) {
+const moveMouseBy = (playerPos, dx, dy) => {
   const newX = playerPos.x + dx
   const newY = playerPos.y + dy
 
@@ -231,7 +231,7 @@ function moveMouseBy(playerPos, dx, dy) {
   checkAllTrapped()
 }
 
-function activateTopDog() {
+const activateTopDog = () => {
   if (topDogTimeout) clearTimeout(topDogTimeout)
   topDogActive.value = true
   topDogTimeout = setTimeout(() => {
@@ -240,7 +240,7 @@ function activateTopDog() {
   }, 5000)
 }
 
-function moveCats() {
+const moveCats = () => {
   if (gameOver.value || won.value) return
 
   cats.value.forEach((cat) => {
@@ -322,7 +322,7 @@ function moveCats() {
   checkAllTrapped()
 }
 
-function isValidCatMove(x, y) {
+const isValidCatMove = (x, y) => {
   if (x < 0 || x >= GRID_SIZE || y < 0 || y >= GRID_SIZE) return false
   const cell = grid.value[y][x]
   if (cell !== CELL_TYPES.EMPTY) return false
@@ -331,7 +331,7 @@ function isValidCatMove(x, y) {
 }
 
 // Cats can enter empty cells or cells occupied by a trapped cat (cheese)
-function canCatEnter(x, y) {
+const canCatEnter = (x, y) => {
   if (x < 0 || x >= GRID_SIZE || y < 0 || y >= GRID_SIZE) return false
   // A cat can always move onto the mouse position (this would trigger game over)
   if (x === mousePos.x && y === mousePos.y) return true
@@ -343,7 +343,7 @@ function canCatEnter(x, y) {
   return true
 }
 
-function reviveCheeseAt(x, y) {
+const reviveCheeseAt = (x, y) => {
   const cheese = cats.value.find((c) => c.x === x && c.y === y && c.trapped)
   if (cheese) {
     cheese.trapped = false
@@ -352,7 +352,7 @@ function reviveCheeseAt(x, y) {
   }
 }
 
-function checkAllTrapped() {
+const checkAllTrapped = () => {
   let changed = true
   let newlyTrappedCount = 0
 
@@ -405,7 +405,7 @@ function checkAllTrapped() {
   }
 }
 
-function isTrapped(x, y) {
+const isTrapped = (x, y) => {
   // A cat is trapped if it has no valid orthogonal moves.
   const directions = [
     { dx: 0, dy: -1 },
@@ -424,7 +424,7 @@ function isTrapped(x, y) {
   return true
 }
 
-function startNewGame() {
+const startNewGame = () => {
   // Center the primary mouse at the grid center
   mousePos.x = Math.floor(GRID_SIZE / 2)
   mousePos.y = Math.floor(GRID_SIZE / 2)
@@ -440,7 +440,7 @@ function startNewGame() {
   gameLoopInterval = setInterval(() => moveCats(), 500)
 }
 
-function startSinglePlayer() {
+const startSinglePlayer = () => {
   showMenu.value = false
   twoPlayer.value = false
   level.value = 1
@@ -448,7 +448,7 @@ function startSinglePlayer() {
   startNewGame()
 }
 
-function startTwoPlayers() {
+const startTwoPlayers = () => {
   showMenu.value = false
   twoPlayer.value = true
   level.value = 1
@@ -461,23 +461,23 @@ function startTwoPlayers() {
   startNewGame()
 }
 
-function openHowTo() {
+const openHowTo = () => {
   alert(
     'How to Play: Use arrow keys or WASD to move the mouse. Push blocks to trap cats on all four sides.',
   )
 }
 
-function openSettings() {
+const openSettings = () => {
   alert('Settings coming soon.')
 }
 
-function restartGame() {
+const restartGame = () => {
   level.value = 1
   score.value = 0
   startNewGame()
 }
 
-function nextLevel() {
+const nextLevel = () => {
   level.value++
   startNewGame()
 }

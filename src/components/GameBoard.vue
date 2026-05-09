@@ -58,7 +58,7 @@ const flattenedGrid = computed(() => {
   return flattened
 })
 
-function getCellClass(x, y) {
+const getCellClass = (x, y) => {
   const cell = props.grid[y]?.[x]
 
   if (props.mousePos.x === x && props.mousePos.y === y) {
@@ -76,7 +76,7 @@ function getCellClass(x, y) {
   return 'empty'
 }
 
-function getCellContent(x, y) {
+const getCellContent = (x, y) => {
   if (props.mousePos.x === x && props.mousePos.y === y) {
     return props.topDogActive ? '🐕' : '🐁'
   }
